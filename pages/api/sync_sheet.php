@@ -13,12 +13,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 $input = file_get_contents('php://input');
 $data = json_decode($input, true);
 
-if (!$data || !isset($data['empId'])) {
-    echo json_encode(['success' => false, 'message' => 'Invalid payload or missing empId']);
+if (!$data || !isset($data['empid'])) {
+    echo json_encode(['success' => false, 'message' => 'Invalid payload or missing empid']);
     exit;
 }
 
-$empIdToMatch = (string)$data['empId'];
+$empIdToMatch = (string)$data['empid'];
 $profilesDir = __DIR__ . '/profiles/';
 $updated = false;
 
@@ -31,14 +31,13 @@ foreach ($files as $file) {
     // 3. If the empId matches, update the profile with the live sheet data
     if (isset($profile['empId']) && (string)$profile['empId'] === $empIdToMatch) {
         
-        // Map the Google Sheet headers to your React state keys
-        if (isset($data['Name'])) $profile['name'] = $data['Name'];
-        if (isset($data['Designation'])) $profile['title'] = $data['Designation'];
+        // Match the lowercase keys coming from your specific Google Sheet headers
+        if (isset($data['name'])) $profile['name'] = $data['name'];
+        if (isset($data['designation'])) $profile['title'] = $data['designation'];
         
-        // Parse reviews safely if they come in as a stringified JSON array
-        if (isset($data['Reviews'])) {
-            $parsedReviews = json_decode($data['Reviews'], true);
-            $profile['reviews'] = json_last_error() === JSON_ERROR_NONE ? $parsedReviews : $data['Reviews'];
+        if (isset($data['review'])) {
+            $parsedReviews = json_decode($data['review'], true);
+            $profile['reviews'] = json_last_error() === JSON_ERROR_NONE ? $parsedReviews : $data['review'];
         }
 
         // 4. Save the fresh data back to the file

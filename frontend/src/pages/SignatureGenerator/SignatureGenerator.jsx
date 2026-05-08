@@ -397,7 +397,7 @@ export default function SignatureGenerator({ entity, onBack }) {
 
     setIsFetchingSheet(true);
     // Use Google Visualization API to query public sheet data safely without CORS issues
-    const url = 'https://docs.google.com/spreadsheets/d/1d_WRPltqOlzT55bx-tNs0qvd-t9RB9EAeTTsp8m8HdM/gviz/tq?tqx=out:json&gid=1611340410&headers=1';
+    const url = 'https://docs.google.com/spreadsheets/d/1tOHMOzioUGjjwmJvSlEFHrPrP1hXphk46q8Q_VrejVk/gviz/tq?tqx=out:json&gid=1683423563&headers=1';
 
     try {
       const response = await fetch(url);
@@ -535,7 +535,7 @@ export default function SignatureGenerator({ entity, onBack }) {
     setSheetError('');
     setSheetSuccess('');
 
-    const url = 'https://docs.google.com/spreadsheets/d/1d_WRPltqOlzT55bx-tNs0qvd-t9RB9EAeTTsp8m8HdM/gviz/tq?tqx=out:json&gid=1611340410';
+    const url = 'https://docs.google.com/spreadsheets/d/1tOHMOzioUGjjwmJvSlEFHrPrP1hXphk46q8Q_VrejVk/gviz/tq?tqx=out:json&gid=1683423563';
 
     try {
       const response = await fetch(url);
