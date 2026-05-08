@@ -1,0 +1,26 @@
+{
+    "id": "prof_69fb8acb1d0b9",
+    "name": "Alice Smith",
+    "title": "Software Engineer",
+    "countryCode": "+91",
+    "phone": "9876543210",
+    "email": "alice.smith@vdartinc.com",
+    "linkedin": "linkedin.com\/in\/alicesmith1",
+    "teamLead": "no",
+    "leadName": "Bob Johnson",
+    "empId": "EMP001",
+    "photoUrl": "",
+    "reviews": [
+        {
+            "text": "Excellent performer, 123 consistently meets all deadlines and writes clean code.",
+            "author": "sarah m",
+            "rating": 4.3
+        },
+        {
+            "text": "good work",
+            "author": "aaqil i",
+            "rating": 2
+        }
+    ],
+    "updated_at": "2026-05-07 17:09:15"
+}
